@@ -92,16 +92,37 @@
             box-shadow: 0 4px 8px rgba(0,0,0,0.1);
         }
 
-        .masonry-grid {
-            column-count: 3;
-            column-gap: 1.5rem;
-            width: 100%;
-        }
-        .masonry-item {
-            display: inline-block;
-            width: 100%;
-            margin-bottom: 1.5rem;
-        }
+/* CSS Horizontal 3-Column Masonry */
+.masonry-grid {
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 1.5rem;
+    width: 100%;
+}
+
+.masonry-col {
+    flex: 1 1 0%;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.masonry-item {
+    display: block;
+    width: 100%;
+    margin-bottom: 0;
+}
+
+@media (max-width: 992px) {
+    .masonry-grid { flex-wrap: wrap; }
+    .masonry-col { flex: 1 1 calc(50% - 0.75rem); }
+}
+
+@media (max-width: 576px) {
+    .masonry-col { flex: 1 1 100%; }
+}
 
 		 .card-info {
             border: none;
