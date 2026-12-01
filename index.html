@@ -92,48 +92,35 @@
             box-shadow: 0 4px 8px rgba(0,0,0,0.1);
         }
 
-        .masonry-grid {
-            column-count: 3;
-            column-gap: 1.5rem;
-            width: 100%;
-        }
-        .masonry-item {
-            display: inline-block;
-            width: 100%;
-            margin-bottom: 1.5rem;
-        }
-/* CSS Horizontal 3-Column Masonry 
-.masonry-grid {
-    display: flex;
-    flex-direction: row;
-    align-items: flex-start;
-    gap: 1.5rem;
+        /* Wadah Utama Masonry Vertikal */
+.masonry-vertical {
+    column-count: 3; /* Jumlah kolom utama di layar desktop lebar */
+    column-gap: 1.25rem; /* Jarak horizontal antar kolom */
     width: 100%;
 }
 
-.masonry-col {
-    flex: 1 1 0%;
-    min-width: 0;
-    display: flex;
-    flex-direction: column;
-    gap: 1.5rem;
-}
-
-.masonry-item {
-    display: block;
+/* Item Kartu di Dalam Masonry */
+.masonry-vertical-item {
+    display: inline-block; /* Wajib agar kartu tidak pecah ke kolom sebelah */
     width: 100%;
-    margin-bottom: 0;
-}
-*/
-@media (max-width: 992px) {
-    .masonry-grid { flex-wrap: wrap; }
-    .masonry-col { flex: 1 1 calc(50% - 0.75rem); }
+    margin-bottom: 1.25rem; /* Jarak vertikal antar kartu */
+    break-inside: avoid; /* Mencegah kartu terpotong di tengah saat pindah kolom */
+    page-break-inside: avoid;
 }
 
-@media (max-width: 576px) {
-    .masonry-col { flex: 1 1 100%; }
+/* Responsif Otomatis Saat Jendela Desktop Dikecilkan */
+@media (max-width: 1199px) {
+    .masonry-vertical {
+        column-count: 2; /* Turun menjadi 2 kolom di layar tablet/desktop sedang */
+    }
 }
-		
+
+@media (max-width: 767px) {
+    .masonry-vertical {
+        column-count: 1; /* Turun menjadi 1 kolom penuh di layar HP/jendela sempit */
+    }
+}
+
 
 		 .card-info {
             border: none;
