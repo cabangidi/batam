@@ -92,34 +92,34 @@
             box-shadow: 0 4px 8px rgba(0,0,0,0.1);
         }
 
-        /* Wadah Utama Masonry Vertikal */
-.masonry-vertical {
-    column-count: 3; /* Jumlah kolom utama di layar desktop lebar */
-    column-gap: 1.25rem; /* Jarak horizontal antar kolom */
+      /* CSS Masonry Layout (Vertikal & Responsif) */
+.masonry-grid {
+    column-count: 3;
+    column-gap: 1.5rem;
     width: 100%;
 }
 
-/* Item Kartu di Dalam Masonry */
-.masonry-vertical-item {
-    display: inline-block; /* Wajib agar kartu tidak pecah ke kolom sebelah */
+.masonry-item {
+    display: inline-block;
     width: 100%;
-    margin-bottom: 1.25rem; /* Jarak vertikal antar kartu */
-    break-inside: avoid; /* Mencegah kartu terpotong di tengah saat pindah kolom */
-    page-break-inside: avoid;
+    margin-bottom: 1.5rem;
+    break-inside: avoid;
 }
 
-/* Responsif Otomatis Saat Jendela Desktop Dikecilkan */
-@media (max-width: 1199px) {
-    .masonry-vertical {
-        column-count: 2; /* Turun menjadi 2 kolom di layar tablet/desktop sedang */
+/* Responsif Tablet (2 Kolom) */
+@media (max-width: 992px) {
+    .masonry-grid {
+        column-count: 2;
     }
 }
 
+/* Responsif Handphone (1 Kolom) */
 @media (max-width: 767px) {
-    .masonry-vertical {
-        column-count: 1; /* Turun menjadi 1 kolom penuh di layar HP/jendela sempit */
+    .masonry-grid {
+        column-count: 1;
     }
 }
+
 
 
 		 .card-info {
