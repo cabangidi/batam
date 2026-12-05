@@ -217,7 +217,7 @@ urlVerifikasiObj.searchParams.set("id", idBaksos);
 urlVerifikasiObj.searchParams.set("nama", namaFinal);
 urlVerifikasiObj.searchParams.set("iduser", idUser);
                 
-const linkVerifikasi = `${APP_CONFIG.CURRENT_ORIGIN}${window.location.pathname}?id=${idBaksos}&nama=${encodeURIComponent(namaFinal)}&iduser=${idUser}`;
+const linkVerifikasi = `${window.location.origin}${window.location.pathname}?id=${idBaksos}&nama=${encodeURIComponent(namaFinal)}&iduser=${idUser}`;
                 
 const elQr = document.getElementById("elQrCode");
 elQr.innerHTML        = "";
