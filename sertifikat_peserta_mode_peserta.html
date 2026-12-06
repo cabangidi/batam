@@ -201,7 +201,13 @@
                 const mmQrY = rawQrY > 0 ? (rawQrY / 10000) * tinggiA4 : 160;
                 const fontPt = rawFontSize > 0 ? Math.round(rawFontSize * 0.75) : 20;
 
-                // 4. Terapkan gambar template, teks nama, posisi koordinat, dan QR Code
+                const idGambarSertifikat = (baksos.image_sertifikat || "").trim();
+if (!idGambarSertifikat || idGambarSertifikat === "null") {
+    alert("⚠️ Desain sertifikat (image_sertifikat) belum diatur oleh Admin untuk kegiatan ini!");
+    tampilkanError("Desain Sertifikat Belum Tersedia", "Admin belum mengunggah atau mengatur ID gambar desain sertifikat untuk kegiatan ini.");
+    return;
+}
+
                 const imgTemplate = document.getElementById("imgTemplateSertifikat");
                 imgTemplate.src = `https://lh3.googleusercontent.com/d/${baksos.image_sertifikat}`;
 
